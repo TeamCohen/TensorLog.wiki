@@ -67,5 +67,5 @@ This does a train and test cycle and saves the result to a new database, <code>e
 
 More generally, you'll want to configure the parameters for an experiment and run it from Python.  Here's one example,
 from the [https://github.com/TeamCohen/TensorLog/blob/working/datasets/wordnet/wnet-expt.py datasets/wordnet directory]. 
-I'm using the <code>tensorlog.parseCommandLine</code> method, which is used to parse the command line when you invoke the interpreter, to initialize the program and such.  It returns not the string options from the command line but their interpretations as data structures: eg <code>optdict['prog']</code> is a Python object which is an instance of the class <code>tensorlog.Program</code>.
+I'm using the <code>tensorlog.parseCommandLine</code> method, which is used to parse the command line when you invoke the interpreter, to initialize the program and such.  It returns not the string options from the command line but their interpretations as data structures: eg <code>optdict</code>, under the key 'prog', contains a Python object which is an instance of the class <code>tensorlog.Program</code>.
 
