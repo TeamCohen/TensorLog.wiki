@@ -53,7 +53,7 @@ You can then run a function with the <code>eval</code> command:
 
 You can also use the <code>debug</code> method which pops up a TkInter window that lets you inspect the compiled function and the messages passed around for this input, and, if they existed, the deltas (errors that are backpropagated in training).
 
-The command-line parser is fairly smart: for instance, a <code>--db</code> option of
+The command-line parser is fairly smart: for instance, a <code>db</code> option of
 <code>foo.db XX foo.cfacts</code> will tell the interpreter to build the serialized database <code>foo.db</code> from <code>foo.cfacts</code> if it needs to, and
 use the cached version otherwise.  You can do the same for datasets, and several .cfacts or .ppr files can be specified by using a colon-separated list. <code>python -m tensorlog --help</code> will summarize these options.
 
