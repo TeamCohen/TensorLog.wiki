@@ -65,8 +65,13 @@ This does a train and test cycle and saves the result to a new database, <code>e
 More generally, you'll want to configure the parameters for an experiment and run it from Python.  Here's one example,
 from the datasets/wordnet directory.  First, we'll need to import what we need:
 
-  import sys
-  import expt
-  import declare
-  import tensorlog
-  import learn
+ import sys
+ import expt
+ import declare
+ import tensorlog
+ import learn
+
+Then in the main of the program, we'll set some options:
+
+ pred = 'hypernym' if len(sys.argv)<=1 else sys.argv[1]
+ epochs = 30 if len(sys.argv)<=2 else int(sys.argv[2])
