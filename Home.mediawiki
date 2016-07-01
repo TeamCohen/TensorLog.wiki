@@ -5,7 +5,7 @@
 * About the TensorLog [[Program]]
 * About TensorLog [[Dataset]]
 
-== Using TensorLog Interactively ==
+== Using TensorLog interactively ==
 
 To issue queries interactive to a TensorLog program, put the tensorlog source directory on your PYTHONPATH and then use the command:
 
@@ -50,4 +50,17 @@ You can then run a function with the <code>eval</code> command:
  {'neg': 0.49999979211790663, 'pos': 0.49999979211790663, '__NULL__': 4.1576418669185313e-07}
 
 You can also use the <code>debug</code> method which pops up a TkInter window that lets you inspect the compiled function and the messages passed around for this input, and, if they existed, the deltas (errors that are backpropagated in training).
+
+== Running a learning experiment ==
+
+You can run a very simple experiment from the command line, eg
+
+ python -m expt --prog test/textcat.ppr --proppr --db test/textcattoy.cfacts --trainData test/toytrain.exam --testData test/toytest.exam
+
+This does a train and test cycle and saves the result to a new database, <code>expt-model.db</code>.  The new database includes the trained parameters (as well as all the fixed ones!) so you can try it out with commands like:
+
+ python -i -m tensorlog --prog test/textcat.ppr --proppr --db expt-model.db
+ ti.debug("predict/io","dh")
+
+
 
