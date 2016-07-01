@@ -1,0 +1,15 @@
+A Tensorlog DATASET is given in a file .exam with lines of the form "P <tab> X <tab> Y1 <tab> Yk" where
+
+* P is the functor of some predicate defined in your program, and you plan to learn a function which maps first arguments to second arguments (mode is "P/io")
+* X is an input
+* Y1...Yk are ALL the outputs for X that are considered correct
+
+Eg, this dataset essentially labels match(r1,r2) and match(r1,r1) as
+positive, and any other fact match(r1,foo) as negative.  The constant
+r3 should only match itself:
+
+ match  r1      r2      r1
+ match  r3      r3
+ ....
+
+A serialized dataset has extension .dset.
