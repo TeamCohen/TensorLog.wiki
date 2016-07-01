@@ -5,6 +5,8 @@
 * About the TensorLog [[Program]]
 * About TensorLog [[Dataset]]
 
+TensorLog is different from [https://github.com/TeamCohen/ProPPR ProPPR] but uses many of the same ideas.
+
 == Using TensorLog interactively ==
 
 To issue queries interactive to a TensorLog program, put the tensorlog source directory on your PYTHONPATH and then use the command:
