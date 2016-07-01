@@ -13,3 +13,5 @@ r3 should only match itself:
  ....
 
 A serialized dataset has extension .dset.
+
+A dataset is also stored as sparse matrixes, but their meaning is relative to a database: if you change the database you must rebuild the dataset.
