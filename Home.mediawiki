@@ -51,7 +51,7 @@ You can then run a function with the <code>eval</code> command:
  >>> ti.eval("predict/io","dh")
  {'neg': 0.49999979211790663, 'pos': 0.49999979211790663, '__NULL__': 4.1576418669185313e-07}
 
-You can also use the <code>debug</code> method which pops up a TkInter window that lets you inspect the compiled function and the messages passed around for this input, and, if they existed, the deltas (errors that are backpropagated in training).
+You can also use the <code>debug</code> method which pops up a TkInter window that lets you inspect the compiled function and the messages passed around for this input, and, if they existed, the deltas (errors that are backpropagated in training).  If you specify <code>trainData</code> or <code>testData</code> options you can also debug them with the <code>debugDset</code> method.
 
 The command-line parser is fairly smart: for instance, a <code>db</code> option of
 <code>foo.db|foo.cfacts</code> will tell the interpreter to build the serialized database <code>foo.db</code> from <code>foo.cfacts</code> if it needs to, and
