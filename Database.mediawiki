@@ -1,7 +1,8 @@
 A Tensorlog DATABASE is holds a bunch of unary and binary relations,
 which are encoded as scipy sparse matrixes.  The human-readable format
-for this is a set of files with the .cfacts extension.  Some examples,
-from src/test/textcattoy.cfacts:
+for this is a set of files with the .cfacts extension.  Each line
+contains a predicate name and then one or two tab-separated string constants.
+Some examples, from src/test/textcattoy.cfacts:
 
  hasWord        dh      a
  hasWord        dh      pricy
@@ -15,3 +16,8 @@ from src/test/textcattoy.cfacts:
  ...
  label  pos
  label  neg
+
+An additional column can be added which is a numeric weight (so don't
+use any constant that parses to a number in a cfacts file to avoid
+program confusion.)  A database can be serialized and should be stored
+in a directory with extension .db.
