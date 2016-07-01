@@ -14,3 +14,12 @@ To issue queries interactive to a TensorLog program, put the tensorlog source di
 For example in the src directory you can say:
 
  python -i -m tensorlog --prog test/textcat.ppr --proppr --db test/textcattoy.cfacts
+
+This is just a Python shell, but a variable <code>ti</code> has been bound to a tensorlog.Interp instance,
+and ti.prog and ti.db
+You can get help on 
+In this case we have an untrained program with rule weights, which you need to initialize, eg with 
+
+ ti.prog.setWeights(ti.db.ones())
+
+You can use commands like these:
