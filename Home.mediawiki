@@ -1,5 +1,16 @@
-== Basics ==
+== Background ==
 
-* A TensorLog [[Database]]
-* A TensorLog [[Program]]
-* A TensorLog [[Dataset]]
+* A [http://arxiv.org/abs/1605.06523 paper on TensorLog].
+* About the TensorLog [[Database]]
+* About the TensorLog [[Program]]
+* About TensorLog [[Dataset]]
+
+== Using TensorLog Interactively ==
+
+To issue queries interactive to a TensorLog program, put the tensorlog source directory on your PYTHONPATH and then use the command:
+
+ python -i -m tensorlog --prog foo.ppr [--proppr] --db bar.cfacts
+
+For example in the src directory you can say:
+
+ python -i -m tensorlog --prog test/textcat.ppr --proppr --db test/textcattoy.cfacts
