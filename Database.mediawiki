@@ -1,0 +1,17 @@
+A Tensorlog DATABASE is holds a bunch of unary and binary relations,
+which are encoded as scipy sparse matrixes.  The human-readable format
+for this is a set of files with the .cfacts extension.  Some examples,
+from src/test/textcattoy.cfacts:
+
+ hasWord        dh      a
+ hasWord        dh      pricy
+ hasWord        dh      doll
+ hasWord        dh      house
+ hasWord        ft      a
+ hasWord        ft      little
+ hasWord        ft      red
+ hasWord        ft      fire
+ hasWord        ft      truck
+ ...
+ label  pos
+ label  neg
