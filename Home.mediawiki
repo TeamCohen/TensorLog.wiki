@@ -78,5 +78,10 @@ Then in the main of the program, we'll set some options:
 
 To load the right database and so on, we'll use the <code>tensorlog.parseCommandLine</code> static function, which is what the interpreter uses when you invoke it to parse the sys.argv[1:] options from the command line.
 
-<pre>
- optdict,args = tensorlog.parseCommandLine("--db wnet.db|wnet.cfacts".split())
+<nowiki>
+ optdict,args = tensorlog.parseCommandLine([
+  '--db', 'wnet.db|wnet.cfacts',
+  '--prog','wnet-learned.ppr', '--proppr',
+  '--train','%s-train.dset|%s-train.examples' % (pred,pred),
+  '--test', '%s-test.dset|%s-test.examples' % (pred,pred)])
+</nowiki>
