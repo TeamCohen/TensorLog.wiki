@@ -49,3 +49,5 @@ You can then run a function with the <code>eval</code> command:
  >>> ti.eval("predict/io","dh")
  {'neg': 0.49999979211790663, 'pos': 0.49999979211790663, '__NULL__': 4.1576418669185313e-07}
 
+You can also use the <code>debug</code> method which pops up a TkInter window that lets you inspect the compiled function and the messages passed around for this input.
+
