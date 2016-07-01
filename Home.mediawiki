@@ -62,5 +62,7 @@ This does a train and test cycle and saves the result to a new database, <code>e
  python -i -m tensorlog --prog test/textcat.ppr --proppr --db expt-model.db
  ti.debug("predict/io","dh")
 
+More generally, you'll want to configure the parameters for an experiment and run it from Python.
+
 
 
