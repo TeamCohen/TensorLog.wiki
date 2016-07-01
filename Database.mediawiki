@@ -19,5 +19,6 @@ Some examples, from src/test/textcattoy.cfacts:
 
 An additional column can be added which is a numeric weight (so don't
 use any constant that parses to a number in a cfacts file to avoid
-program confusion.)  A database can be serialized and should be stored
-in a directory with extension .db.
+program confusion.)  
+
+A database can be serialized and after serialization should be stored in a directory with extension .db.  A serialized database is much smaller and can be loaded much more quickly.
