@@ -84,4 +84,4 @@ To load the right database and so on, we'll use the <code>tensorlog.parseCommand
   '--prog','wnet-learned.ppr', '--proppr',
   '--train','%s-train.dset|%s-train.examples' % (pred,pred),
   '--test', '%s-test.dset|%s-test.examples' % (pred,pred)])
-</code>
+</pre>
