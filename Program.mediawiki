@@ -10,8 +10,7 @@ A Tensorlog PROGRAM usually has extension .ppr.  Some examples:
 If you use the ProPPR-style rule features (in the curly braces) you
 should
 
-# make sure any constants appearing there are in the database.  My convention is to
-create a unary 'ruleid' relation in a .cfacts file.
+# make sure any constants appearing there are in the database.  My convention is to create a unary 'ruleid' relation in a .cfacts file.
 # load the rule file as 'proppr' format, which is NOT the default.
 
 There's no serialized form of a program.
