@@ -51,6 +51,9 @@ You can then run a function with the <code>eval</code> command:
 
 You can also use the <code>debug</code> method which pops up a TkInter window that lets you inspect the compiled function and the messages passed around for this input, and, if they existed, the deltas (errors that are backpropagated in training).
 
+The command-line parser is fairly smart: for instance, you can type <code>--db foo.db|foo.cfacts</code> and the interpreter will build the serialized database <code>foo.db</code> from <code>foo.cfacts</code> if it needs to, and
+use the cached version otherwise.  You can do the same for datasets, and several .cfacts or .ppr files can be specified by using a colon-separated list. <code>python -m tensorlog --help</code> will summarize these options.
+
 == Running a learning experiment ==
 
 You can run a very simple experiment from the command line, eg
@@ -63,25 +66,6 @@ This does a train and test cycle and saves the result to a new database, <code>e
  ti.debug("predict/io","dh")
 
 More generally, you'll want to configure the parameters for an experiment and run it from Python.  Here's one example,
-from the datasets/wordnet directory.  First, we'll need to import what we need:
+from the [https://github.com/TeamCohen/TensorLog/blob/working/datasets/wordnet/wnet-expt.py datasets/wordnet directory]. 
+I'm using the <code>tensorlog.parseCommandLine</code> method, which is used to parse the command line when you invoke the interpreter, to initialize the program and such.  It returns not the string options from the command line but their interpretations as data structures: eg <code>optdict['prog']</code> is a Python object which is an instance of the class <code>tensorlog.Program</code>.
 
- import sys
- import expt
- import declare
- import tensorlog
- import learn
-
-Then in the main of the program, we'll set some options:
-
- pred = 'hypernym' if len(sys.argv)<=1 else sys.argv[1]
- epochs = 30 if len(sys.argv)<=2 else int(sys.argv[2])
-
-To load the right database and so on, we'll use the <code>tensorlog.parseCommandLine</code> static function, which is what the interpreter uses when you invoke it to parse the sys.argv[1:] options from the command line.
-
-<nowiki>
- optdict,args = tensorlog.parseCommandLine([
-  '--db', 'wnet.db|wnet.cfacts',
-  '--prog','wnet-learned.ppr', '--proppr',
-  '--train','%s-train.dset|%s-train.examples' % (pred,pred),
-  '--test', '%s-test.dset|%s-test.examples' % (pred,pred)])
-</nowiki>
