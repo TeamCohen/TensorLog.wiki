@@ -63,7 +63,7 @@ This does a train and test cycle and saves the result to a new database, <code>e
  ti.debug("predict/io","dh")
 
 More generally, you'll want to configure the parameters for an experiment and run it from Python.  Here's one example,
-from the datasets/wordnet directory:
+from the datasets/wordnet directory.  First, we'll need to import what we need:
 
   import sys
 
@@ -96,3 +96,6 @@ from the datasets/wordnet directory:
                 'learner':learner
       }
       expt.Expt(params).run()
+
+
+
