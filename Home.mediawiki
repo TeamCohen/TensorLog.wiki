@@ -72,3 +72,6 @@ More generally, you'll want to configure the parameters for an experiment and ru
 from the [https://github.com/TeamCohen/TensorLog/blob/working/datasets/wordnet/wnet-expt.py datasets/wordnet directory]. 
 I'm using the <code>tensorlog.parseCommandLine</code> method, which is used to parse the command line when you invoke the interpreter, to initialize the program and such.  It returns not the string options from the command line but their interpretations as data structures: eg <code>optdict</code>, under the key 'prog', contains a Python object which is an instance of the class <code>tensorlog.Program</code>.
 
+In version 1.1, there is a parallel version of TensorLog.  To use it configure one of the parallel learners in plearn.py.
+It uses multiprocessing (i.e. process, not thread-level) to get around Python's global interpreter lock.
+
