@@ -42,9 +42,13 @@ and you can inspect the source code for a predicate, or the function that it's c
  | | | fb_F = f_3_F o b_4_F # F -> PSEUDO
  | | | w_Neg = f_1_Neg * fb_F.sum() # fb_F -> PSEUDO
 
-You can't evaluate the program yet - in this case we have an untrained program with undefinef rule weights, which you need to initialize, eg with 
+You can't evaluate the program yet - in this case we have an untrained program with undefined rule weights, which you need to initialize, eg with 
 
- ti.prog.setWeights(ti.db.ones())
+ ti.prog.setFeatureWeight('weighted',1,ti.db.ones())
+
+You can usually get by with the following command, which will provide reasonable initial weights:
+
+ ti.prog.setFeatureWeights()
 
 You can then run a function with the <code>eval</code> command:
 
