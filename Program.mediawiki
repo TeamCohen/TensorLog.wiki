@@ -1,4 +1,4 @@
-A Tensorlog PROGRAM usually has extension .ppr.  Some examples:
+A Tensorlog PROGRAM usually has extension .ppr.  Some examples (for version 1.1):
 
  predict(X,Pos) :- assign(Pos,pos) {all(F): hasWord(X,W),posPair(W,F)}.
  predict(X,Neg) :- assign(Neg,neg) {all(F): hasWord(X,W),negPair(W,F)}.
@@ -7,10 +7,17 @@ A Tensorlog PROGRAM usually has extension .ppr.  Some examples:
  match(R,S) :- lname(R,LR),lmatch(LR,LS),lname(S,LS) {l}.
  match(R,S) :- addr(R,AR),amatch(AR,AS),addr(S,AS) {a}.
 
+For version 1.2.3 and up, instead of using 'all', and having the system convert this to the parameter 'weighted', you replace 'all' with a parameter name.  For example, you can introduce two parameters, one for each class, and use these rules:
+
+ predict(X,Pos) :- assign(Pos,pos) {posWeighted(W): hasWord(X,W)}.
+ predict(X,Neg) :- assign(Neg,neg) {negWeighted(W): hasWord(X,W)}.
+
 If you use the ProPPR-style rule features (in the curly braces) you
 should
 
 # make sure any constants appearing there are in the database.  My convention is to create a unary 'ruleid' relation in a .cfacts file.
 # load the rule file as 'proppr' format, which is NOT the default.
+
+To find all 
 
 There's no serialized form of a program.
