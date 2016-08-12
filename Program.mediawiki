@@ -12,6 +12,15 @@ For version 1.2.3 and up, instead of using 'all', and having the system convert 
  predict(X,Pos) :- assign(Pos,pos) {posWeighted(W): hasWord(X,W)}.
  predict(X,Neg) :- assign(Neg,neg) {negWeighted(W): hasWord(X,W)}.
 
+These are syntactic sugar for ordinary definite clauses: some examples of the sugar-free version are below.  Briefly, the literal before the ':' is placed at the end of the literals after it, and the result is just spliced into the rule body; and when 'c' is a constant, {c} is converted to {weighted(C):assert(C,c)}.
+
+ predict(X,Neg) :- assign(Neg,neg) {negWeighted(W): hasWord(X,W)}.
+ predict(X,Neg) :- assign(Neg,neg), hasWord(X,W), negWeighted(W).
+
+ match(R,S) :- addr(R,AR),amatch(AR,AS),addr(S,AS) {a}.
+ match(R,S) :- addr(R,AR),amatch(AR,AS),addr(S,AS), assign(A,a), weighted(A).
+
+
 If you use the ProPPR-style rule features (in the curly braces) you
 should
 
