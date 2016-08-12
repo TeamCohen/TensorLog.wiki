@@ -32,4 +32,3 @@ or
  python -m list --db test/textcattoy.cfacts --mode hasWord/2
 
 
- python -m list --db test/textcattoy.cfacts
