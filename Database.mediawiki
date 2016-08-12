@@ -22,3 +22,14 @@ use any constant that parses to a number in a cfacts file to avoid
 program confusion.)  
 
 A database can be serialized and after serialization should be stored in a directory with extension .db.  A serialized database is much smaller and can be loaded much more quickly.
+
+To see what's in a database, serialized or not, you can use the 'list' module, for example:
+
+ python -m list --db test/textcattoy.cfacts
+
+or
+
+ python -m list --db test/textcattoy.cfacts --mode hasWord/2
+
+
+ python -m list --db test/textcattoy.cfacts
