@@ -18,6 +18,8 @@ should
 # make sure any constants appearing there are in the database.  My convention is to create a unary 'ruleid' relation in a .cfacts file.
 # load the rule file as 'proppr' format, which is NOT the default.
 
-To find all 
+To find all rule ids in you can use the 'list' module:
+
+ python -m list --prog test/matchtoy.ppr --ruleIds
 
 There's no serialized form of a program.
