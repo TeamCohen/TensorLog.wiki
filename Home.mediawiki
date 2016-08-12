@@ -63,6 +63,10 @@ You can run a very simple experiment from the command line, eg
 
  python -m expt --prog test/textcat.ppr --proppr --db test/textcattoy.cfacts --trainData test/toytrain.exam --testData test/toytest.exam
 
+In version 1.2.3, you can add some additional arguments like this:
+
+ python -m expt --prog test/textcat.ppr --proppr --db test/textcattoy.cfacts --trainData test/toytrain.exam --testData test/toytest.exam +++ --savedModel xxx --learner yyyy --learnedOpts '{zzz:...}'
+
 This does a train and test cycle and saves the result to a new database, <code>expt-model.db</code>.  The new database includes the trained parameters (as well as all the fixed ones!) so you can try it out with commands like:
 
  python -i -m tensorlog --prog test/textcat.ppr --proppr --db expt-model.db
@@ -74,4 +78,6 @@ I'm using the <code>tensorlog.parseCommandLine</code> method, which is used to p
 
 In version 1.1, there is a parallel version of TensorLog.  To use it configure one of the parallel learners in plearn.py.
 It uses multiprocessing (i.e. process, not thread-level) to get around Python's global interpreter lock.
+
+
 
