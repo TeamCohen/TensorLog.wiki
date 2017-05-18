@@ -9,28 +9,3 @@
 
 
 TensorLog is different from [https://github.com/TeamCohen/ProPPR ProPPR] but uses many of the same ideas.
-
-== Running a learning experiment ==
-
-You can run a very simple experiment from the command line, eg
-
- python -m expt --prog test/textcat.ppr --proppr --db test/textcattoy.cfacts --trainData test/toytrain.exam --testData test/toytest.exam
-
-In version 1.2.3, you can add some additional arguments like this:
-
- python -m expt --prog test/textcat.ppr --proppr --db test/textcattoy.cfacts --trainData test/toytrain.exam --testData test/toytest.exam +++ --savedModel xxx --learner yyyy --learnedOpts '{zzz:...}'
-
-This does a train and test cycle and saves the result to a new database, <code>expt-model.db</code>.  The new database includes the trained parameters (as well as all the fixed ones!) so you can try it out with commands like:
-
- python -i -m tensorlog --prog test/textcat.ppr --proppr --db expt-model.db
- ti.debug("predict/io","dh")
-
-More generally, you'll want to configure the parameters for an experiment and run it from Python.  Here's one example,
-from the [https://github.com/TeamCohen/TensorLog/blob/working/datasets/wordnet/wnet-expt.py datasets/wordnet directory]. 
-I'm using the <code>tensorlog.parseCommandLine</code> method, which is used to parse the command line when you invoke the interpreter, to initialize the program and such.  It returns not the string options from the command line but their interpretations as data structures: eg <code>optdict</code>, under the key 'prog', contains a Python object which is an instance of the class <code>tensorlog.Program</code>.
-
-In version 1.1, there is a parallel version of TensorLog.  To use it configure one of the parallel learners in plearn.py.
-It uses multiprocessing (i.e. process, not thread-level) to get around Python's global interpreter lock.
-
-
-
