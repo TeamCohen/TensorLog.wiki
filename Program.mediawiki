@@ -37,6 +37,9 @@ If your database is type, you should use assign(Var,const,type) instead of the 2
 
  predict(X,Pos) :- assign(Pos,pos,label) {all(F): hasWord(X,W),posPair(W,F)}.
 
+
+=== Constructing Programs in Python ===
+
 There's a more Pythonic syntax for rules, which can be used to create
 rules programmatically, described in the docs for
 tensorlog.simple.RuleBuilder class.  Briefly, some examples are:
