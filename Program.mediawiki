@@ -29,8 +29,10 @@ To find all constant rule ids in a ProPPR program in you can use the 'list' modu
 
  python -m tensorlog.list --prog test/matchtoy.ppr --ruleIds
 
-Typing: you can use assign(Var,const,type) to if you're using types: eg,
+There's no serialized form of a program.
+
+=== Programs for Typed Databases ===
+
+If your database is type, you should use assign(Var,const,type) instead of the 2-argument assign predicate, eg:
 
  predict(X,Pos) :- assign(Pos,pos,label) {all(F): hasWord(X,W),posPair(W,F)}.
-
-There's no serialized form of a program.
