@@ -1,5 +1,9 @@
 == Background ==
 
+
+TensorLog is descendent from [https://github.com/TeamCohen/ProPPR ProPPR] and uses many of the same ideas.
+
+
 * A [http://arxiv.org/abs/1605.06523 paper on TensorLog].
 * About the TensorLog [[Database]]
 * About the TensorLog [[Program]]
@@ -7,5 +11,3 @@
 * Using the TensorLog [[Interpreter]] to run queries interactively from Python.
 * Running a simple [[Experiment]] using TensorLog's native learner.
 
-
-TensorLog is different from [https://github.com/TeamCohen/ProPPR ProPPR] but uses many of the same ideas.
