@@ -31,8 +31,8 @@ like this:
 
 This will basically put the constants of type 'doc', 'label', etc in
 different namespaces.  Types are all disjoint. You should either type
-everything or nothing (in the latter case, everything is a default
-type __THING__).
+everything or nothing (in the latter case, everything is given a default
+type).
 
 A database can be serialized and after serialization should be stored in a directory with extension .db.  A serialized database is much smaller and can be loaded much more quickly.
 
