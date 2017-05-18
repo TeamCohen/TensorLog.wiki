@@ -11,3 +11,5 @@ TensorLog is descendent from [https://github.com/TeamCohen/ProPPR ProPPR] and us
 * Using the TensorLog [[Interpreter]] to run queries interactively from Python.
 * Running a simple [[Experiment]] using TensorLog's native learner.
 
+* Using [[TensorLog with TensorFlow]]
+
