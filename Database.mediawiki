@@ -38,10 +38,10 @@ A database can be serialized and after serialization should be stored in a direc
 
 To see what's in a database, serialized or not, you can use the 'list' module, for example:
 
- python -m list --db test/textcattoy.cfacts
+ python -m tensorlog.list --db test/textcattoy.cfacts
 
 or
 
- python -m list --db test/textcattoy.cfacts --mode hasWord/2
+ python -m tensorlog.list --db test/textcattoy.cfacts --mode hasWord/2
 
 
