@@ -13,15 +13,15 @@ TensorLog is different from [https://github.com/TeamCohen/ProPPR ProPPR] but use
 
 To issue queries interactive to a TensorLog program, put the tensorlog source directory on your PYTHONPATH and then use the command:
 
- python -i -m tensorlog --prog foo.ppr [--proppr] --db bar.cfacts
+ python -i -m tensorlog.interp --prog foo.ppr [--proppr] --db bar.cfacts
 
-For example in the src directory you can say:
+For example in the Tensorlog/tensorlog (source) directory you can say:
 
- python -i -m tensorlog --prog test/textcat.ppr --proppr --db test/textcattoy.cfacts
+ python -i -m tensorlog.interp --prog test-dir/textcat.ppr --proppr --db test-dir/textcattoy.cfacts
 
 This is just a Python shell, but a variable <code>ti</code> has been bound to a tensorlog.Interp instance,
-and <code>ti.prog</code> and <code>ti.db</code>.  You can get help with the method <coded>ti.help()</code>,
-and you can inspect the source code for a predicate, or the function that it's compiled to, eg:
+and <code>ti.prog</code> and <code>ti.db</code> are also bound.  You can get help with the method <coded>ti.help()</code>, and you can inspect the source code for a predicate, or the function 
+that it's compiled to, eg:
 
  >>> ti.list("predict/2")
  predict(X,Pos) :- assign(Pos,pos), hasWord(X,W), posPair(W,F), weighted(F).
@@ -44,13 +44,9 @@ and you can inspect the source code for a predicate, or the function that it's c
  | | | fb_F = f_3_F o b_4_F # F -> PSEUDO
  | | | w_Neg = f_1_Neg * fb_F.sum() # fb_F -> PSEUDO
 
-You can't evaluate the program yet - in this case we have an untrained program with undefined rule weights, which you need to initialize, eg with 
+You can't evaluate the program yet - in this case we have an untrained program with undefined rule weights, which you need to initialize, which you can usually get by doing using the following command, which will provide reasonable initial weights:
 
- ti.prog.setFeatureWeight('weighted',1,ti.db.ones())
-
-You can usually get by with the following command, which will provide reasonable initial weights:
-
- ti.prog.setFeatureWeights()
+ ti.prog.setAllWeights()
 
 You can then run a function with the <code>eval</code> command:
 
