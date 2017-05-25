@@ -7,4 +7,6 @@ Most of what you need for use Tensorlog within Tensorflow is encapsulated in the
   import tensorflow as tf
   from tensorlog import simple
 
-Now you will want to load in your [[database]] and your [[program|rule set]]
+Now you will want to load in your [[database]] and your [[program|rule set]].  Rules are more or less part of the model, and in Tensorflow programs, you usually define the model in Python, so it's most natural to use the <code>simple.Builder</code> class to construct rules.  You might do something like this:
+
+under construction....
