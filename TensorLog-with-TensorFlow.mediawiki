@@ -7,4 +7,4 @@ Most of what you need for use Tensorlog within Tensorflow is encapsulated in the
   import tensorflow as tf
   from tensorlog import simple
 
-Now you will want to load in your database and your rule set.
+Now you will want to load in your [[database]] and your [[program|rule set]]
