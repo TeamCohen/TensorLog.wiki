@@ -1,5 +1,23 @@
 If you're used to writing learners in Tensorflow you probably want to use Tensorlog's ability to compile logic into Tensorflow operations.  Here's an example of how to do that.
 
+=== An example task ===
+
+As an example we'll use a simple task from the Tensorlog paper: navigation on a grid.  The database defines a 16-by-16 grid, with each cell named according to its x,y position: for instance, the string <code>3,5</code> is the cell in row 3 and column 5.  Each cell is connected to its 8 closest neighbors and also to itself by the <code>edge</code> relation.  We put a small initial weight on these edges---here, a uniform weight of 1/5---so the triples look something like this:
+
+ edge	3,5	2,4	0.200000
+ edge	3,5	2,5	0.200000
+ edge	3,5	2,6	0.200000
+ ...
+ edge	3,5	4,6	0.200000
+
+The program defines transitive closure on this graph:
+
+  path(X,Y) <= edge(X,Y)
+  path(X,Y) <= edge(X,Z) & path(Z,Y)
+
+And the learning task is to reweight the edges so that when you issue a query of the form <code>path(cell,Y)</code>, where <code>cell</code> is a string like "3,5" naming a grid cell, the top-ranked Y is the closest corner of the grid---e.g., for <code>3,5</code> the top-ranked Y should be cell <code>1,1</code>
+
+
 === Using tensorlog.simple ===
 
 Most of what you need for use Tensorlog within Tensorflow is encapsulated in the <code>simple</code> subpackage.  So start out by importing
