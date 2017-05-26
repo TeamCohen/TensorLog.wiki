@@ -10,12 +10,22 @@ As an example we'll use a simple task from the Tensorlog paper: navigation on a 
  ...
  edge	3,5	4,6	0.200000
 
-The program defines transitive closure on this graph:
+The format for this [[database]] file, named <code>grid.cfacts</code>, is tab-separated, one triple per line, with the last column being optional and indicating the weight for that fact. 
+
+The [[program]] defines transitive closure on this graph:
 
   path(X,Y) <= edge(X,Y)
   path(X,Y) <= edge(X,Z) & path(Z,Y)
 
-And the learning task is to reweight the edges so that when you issue a query of the form <code>path(cell,Y)</code>, where <code>cell</code> is a string like "3,5" naming a grid cell, the top-ranked Y is the closest corner of the grid---e.g., for <code>3,5</code> the top-ranked Y should be cell <code>1,1</code>
+The learning task is to reweight the edges so that when you issue a query of the form <code>path(cell,Y)</code>, where <code>cell</code> is a string like "3,5" naming a grid cell, the top-ranked Y is the closest corner of the grid---e.g., for <code>3,5</code> the top-ranked Y should be cell <code>1,1</code>.  So the training and test examples look something like this:
+
+ ...
+ path	3,5	1,1
+ path	3,6	1,1
+ path	3,7	1,1
+ path	3,9	1,16
+ path	3,10	1,16
+ ...
 
 
 === Using tensorlog.simple ===
