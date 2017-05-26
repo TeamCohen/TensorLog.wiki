@@ -17,16 +17,14 @@ The [[program]] defines transitive closure on this graph:
   path(X,Y) <= edge(X,Y)
   path(X,Y) <= edge(X,Z) & path(Z,Y)
 
-The learning task is to reweight the edges so that when you issue a query of the form <code>path(cell,Y)</code>, where <code>cell</code> is a string like "3,5" naming a grid cell, the top-ranked Y is the closest corner of the grid---e.g., for <code>3,5</code> the top-ranked Y should be cell <code>1,1</code>.  So the training and test examples look something like this:
+The learning task is to reweight the edges so that when you issue a query of the form <code>path(cell,Y)</code>, where <code>cell</code> is a string like "3,5" naming a grid cell, the top-ranked Y is the closest corner of the grid---e.g., for <code>3,5</code> the top-ranked Y should be cell <code>1,1</code>.  So examples in the training and test [[dataset|datasets]] look something like this:
 
  ...
  path	3,5	1,1
  path	3,6	1,1
- path	3,7	1,1
  path	3,9	1,16
  path	3,10	1,16
  ...
-
 
 === Using tensorlog.simple ===
 
@@ -37,4 +35,9 @@ Most of what you need for use Tensorlog within Tensorflow is encapsulated in the
 
 Now you will want to load in your [[database]] and your [[program|rule set]].  Rules are more or less part of the model, and in Tensorflow programs, you usually define the model in Python, so it's most natural to use the <code>simple.Builder</code> class to construct rules.  You might do something like this:
 
-under construction....
+  # generate the rules - for transitive closure
+  b = simple.Builder()
+  path,edge = b.predicates("path,edge")
+  X,Y,Z = b.variables("X,Y,Z")
+  b.rules += path(X,Y) <= edge(X,Y)
+  b.rules += path(X,Y) <= edge(X,Z) & path(Z,Y)
