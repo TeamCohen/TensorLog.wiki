@@ -107,7 +107,7 @@ When Tensorlog compiles the loss function, it also compiles an "inference" funct
   test_fd = {tlog.input_placeholder_name(mode):ux, tlog.target_output_placeholder_name(mode):uy}
   print 'test acc', session.run(accuracy, feed_dict=test_fd)
 
-The output for this for me looks a little like:
+The output should look like:
 
  [misc warnings/status messages from t, np, etc]
  ...
