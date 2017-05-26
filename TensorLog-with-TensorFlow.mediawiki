@@ -41,3 +41,33 @@ Now you will want to load in your [[database]] and your [[program|rule set]].  R
   X,Y,Z = b.variables("X,Y,Z")
   b.rules += path(X,Y) <= edge(X,Y)
   b.rules += path(X,Y) <= edge(X,Z) & path(Z,Y)
+
+Next you construct a <code>simple.Compiler</code> object:
+
+  tlog = simple.Compiler(db="grid.cfacts",prog=b.rules)
+
+The <code>tlog</code> Compiler object has instance variables called <code>db</code> and <code>prog</code> which point to compiled versions of your database and program, respectively.  Here we're going to configure these by saying we want to learn the edge weights, and also by limiting the depth of recursion to 16.
+
+  # configure the database so that edge weights are a parameter
+  tlog.prog.db.markAsParameter('edge',2)
+  # configure the program so that maximum recursive depth is 16
+  tlog.prog.maxDepth = 16
+
+Now, to get the loss function associated with this learning process, we do the following: 
+
+  unregularized_loss = tlog.loss(mode)
+
+And some minimal code for learning is here:
+
+  optimizer = tf.train.AdagradOptimizer(1.0)
+  train_step = optimizer.minimize(unregularized_loss)
+  session = tf.Session()
+  session.run(tf.global_variables_initializer())
+  trainData = tlog.load_small_dataset(trainFile)
+
+  # run the optimizer for 20 epochs
+  (tx,ty) = trainData[mode]
+  train_fd = {tlog.input_placeholder_name(mode):tx, tlog.target_output_placeholder_name(mode):ty}
+  for i in range(20):
+    session.run(train_step, feed_dict=train_fd)
+
