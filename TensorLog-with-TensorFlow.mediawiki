@@ -64,7 +64,6 @@ And some minimal code for learning is here:
   session = tf.Session()
   session.run(tf.global_variables_initializer())
   trainData = tlog.load_small_dataset(trainFile)
-
   # run the optimizer for 20 epochs
   (tx,ty) = trainData[mode]
   train_fd = {tlog.input_placeholder_name(mode):tx, tlog.target_output_placeholder_name(mode):ty}
