@@ -26,7 +26,7 @@ The learning task is to reweight the edges so that when you issue a query of the
  path	3,10	1,16
  ...
 
-=== Using tensorlog.simple ===
+=== Using tensorlog.simple for learning ===
 
 Most of what you need for use Tensorlog within Tensorflow is encapsulated in the <code>simple</code> subpackage.  So start out by importing
 
@@ -55,9 +55,14 @@ The <code>tlog</code> Compiler object has instance variables called <code>db</co
 
 Now, to get the loss function associated with this learning process, we do the following: 
 
+  mode = "path/io"
   unregularized_loss = tlog.loss(mode)
 
-And some minimal code for learning is here:
+The <code>unregularized_loss</code> variable now points to into the Tensorflow computation graph.  If you wanted to, you could have specified the inputs by saying <code>unregularized_loss = tlog.loss(mode, inputs=[x]) where <code>x</code> is some other Tensorlog computation. If you don't specify this, the input will be a new <code>Placeholder</code> whose string name can be found with with <code>tlog.input_placeholder_name(mode)</code>.
+
+To explain the argument <code>mode</code>, notice that in general there could be many types of predicates defined in your program, and many types of queries.  This loss function is specific for queries of the form "path(cell,Y)" where the first argument is an input and the second is an output (hence the "/io").  
+
+Some minimal code for learning is below:
 
   optimizer = tf.train.AdagradOptimizer(1.0)
   train_step = optimizer.minimize(unregularized_loss)
@@ -69,4 +74,36 @@ And some minimal code for learning is here:
   train_fd = {tlog.input_placeholder_name(mode):tx, tlog.target_output_placeholder_name(mode):ty}
   for i in range(20):
     session.run(train_step, feed_dict=train_fd)
+
+=== Using tensorlog.simple for inference ===
+
+When Tensorlog compiles the loss function, it also compiles an "inference" function, which shares structure with the loss function.   You can use this to monitor performance, use the learned classifier, etc.  Here's a more complex learner as an example, which also prints train loss and accuracy as you learn.
+
+
+  mode = 'path/io'
+  predicted_y = tlog.inference(mode)
+  # accuracy metric, for testing
+  actual_y = tlog.target_output_placeholder(mode)
+  correct_predictions = tf.equal(tf.argmax(actual_y,1), tf.argmax(predicted_y,1))
+  accuracy = tf.reduce_mean(tf.cast(correct_predictions, tf.float32))
+  # learn to optimize the loss...
+  unregularized_loss = tlog.loss(mode)
+  optimizer = tf.train.AdagradOptimizer(1.0)
+  train_step = optimizer.minimize(unregularized_loss)
+  # set up the session
+  session = tf.Session()
+  session.run(tf.global_variables_initializer())
+  # load the training and test data
+  trainData = tlog.load_small_dataset(trainFile)
+  testData = tlog.load_small_dataset(testFile)
+  # run the optimizer for 20 epochs, reporting progress as we go
+  (tx,ty) = trainData[mode]
+  train_fd = {tlog.input_placeholder_name(mode):tx, tlog.target_output_placeholder_name(mode):ty}
+  for i in range(20):
+    session.run(train_step, feed_dict=train_fd)
+    print 'epoch',i+1,'train loss and accuracy',session.run([unregularized_loss,accuracy], feed_dict=train_fd)
+  # output the test set performance
+  (ux,uy) = testData[mode]
+  test_fd = {tlog.input_placeholder_name(mode):ux, tlog.target_output_placeholder_name(mode):uy}
+  print 'test acc', session.run(accuracy, feed_dict=test_fd)
 
