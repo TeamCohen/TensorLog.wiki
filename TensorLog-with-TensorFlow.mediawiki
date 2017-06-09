@@ -1,4 +1,4 @@
-If you're used to writing learners in Tensorflow you probably want to use Tensorlog's ability to compile logic into Tensorflow operations.  Here's an example of how to do that.
+If you're used to writing learners in Tensorflow you probably want to use Tensorlog's ability to compile logic into Tensorflow operations.  Here's an example of how to do that.  The source for this example is in [https://github.com/TeamCohen/TensorLog/blob/v1.3.4/datasets/grid/demo.py|Tensorlog/datasets/grid/demo.py] if you want to see it in full.
 
 === An example task ===
 
