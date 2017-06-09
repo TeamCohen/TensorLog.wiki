@@ -1,6 +1,6 @@
 If you're used to writing learners in Tensorflow you probably want to use Tensorlog's ability to compile logic into Tensorflow operations.  Here's an example of how to do that.  The source for this example is in [https://github.com/TeamCohen/TensorLog/blob/v1.3.4/datasets/grid/demo.py Tensorlog/datasets/grid/demo.py] if you want to see it in full.
 
-=== An example task ===
+== An example task ==
 
 As an example we'll use a simple task from the Tensorlog paper: navigation on a grid.  The database defines a 16-by-16 grid, with each cell named according to its x,y position: for instance, the string <code>3,5</code> is the cell in row 3 and column 5.  Each cell is connected to its 8 closest neighbors and also to itself by the <code>edge</code> relation.  We put a small initial weight on these edges---here, a uniform weight of 1/5---so the triples look something like this:
 
@@ -26,7 +26,7 @@ The learning task is to reweight the edges so that when you issue a query of the
  path	3,10	1,16
  ...
 
-=== Using tensorlog.simple for learning ===
+== Using tensorlog.simple for learning ==
 
 Most of what you need for use Tensorlog within Tensorflow is encapsulated in the <code>simple</code> subpackage.  So start out by importing
 
@@ -75,7 +75,7 @@ Some minimal code for learning is below:
   for i in range(20):
     session.run(train_step, feed_dict=train_fd)
 
-=== Using tensorlog.simple for inference and proof counting ===
+== Using tensorlog.simple for inference and proof counting ==
 
 When Tensorlog compiles the loss function, it also compiles an "inference" function, which shares structure with the loss function.   You can use this to monitor performance, use the learned classifier, etc.  Here's a more complex learner as an example, which also prints train loss and accuracy as you learn.
 
@@ -120,28 +120,3 @@ The output should look like:
  epoch 20 train loss and accuracy [11.698922, 0.99371076]
  test acc 1.
 
-=== Complex uses of tensorlog.simple ===
-
-==== Saving What Was Learned ====
-
-TensorLog's interactions with the data are a little complicated.  If you've created a compiler object <code>tlog</code>, then <code>tlog.db</code> is one version of the database, defined as a bunch of sparse matrices.  You can load these in serialized form, or write them back out.  Some of these database relations are marked as parameters, so Tensorflow will update them; however, for various reasons, Tensorflow's updates are done on local copies of these relations, not the relations themselves.  So if you want to save something you've learned, the proper incantations are:
-
-  tlog.set_all_db_params_to_learned_values(session)  # save the copies learned by tf into tlog.db
-  tlog.serialize_db(directory_name) # save the tensorlog database to a set of files in directory_name  
-
-Here <code>directory_name</code> is a string which names a file (that will be opened with Python's <code>open</code> routine. If it's necessary to save things to a stream instead, it's a little more complicated. Instead of a directory, you need to set up two streams, one to hold schema information, and one to hold the actual data.  (The schema stream <code>schema_fp<code> will be accessed by the method <code>schema_fp.write(line_of_text)</code> and the data stream will be passed along to <code>scipy.io.savemat</code>.) You can open the streams and incant
-
-  tlog.db.serializeDataTo(data_stream)
-  tlog.db.schema.serializeTo(schema_stream)
-
-The <code>tlog.db.serializeDataTo/code> takes a keyword argument: <code>filter="fixed"</code> will save just non-trainable relations, and <code>filter="params"</code> just the trainable ones.  The default is to save everything.
-
-==== Typed relations ====
-
-==== Minibatches ====
-
-==== Multi-output learning ====
-
-==== Using Tensorlog  inference functions inside a Tensorflow expression ====
-
-===== Using Tensorflow expressions inside a Tensorlog inference function ====
