@@ -32,7 +32,7 @@ There are two tricks to make the dense storage more practical.  The simple one i
         train_batch_fd = {tlog.input_placeholder_name(mode):x, tlog.target_output_placeholder_name(mode):y}
         session.run(train_step, feed_dict=train_batch_fd)
 
-The more complex one is typing the relations used in Tensorflow.  Then the input/output vectors will be distributions over database entities ''of some particular type'', which means that they are shorter.
+The more complex one is typing the relations used in Tensorflow.  Then the input/output vectors will be distributions over database entities ''of some particular type'', which means that they are shorter.  To type relations, you need to insert type declarations in the <code>.cfacts</code> which defines it. If you type anything, you need to type everything.  This includes the predicate that is associated with your training and test examples (<code>path</code> in the example from the last section), but not intermediate predicates that your rules might define.
 
 == Using Tensorlog  inference functions inside a Tensorflow expression ==
 
