@@ -120,9 +120,15 @@ The output should look like:
  epoch 20 train loss and accuracy [11.698922, 0.99371076]
  test acc 1.
 
-=== More complex uses of tensorlog.simple ===
+=== Complex uses of tensorlog.simple ===
 
 ==== Saving What Was Learned ====
+
+TensorLog's interactions with the data are a little complicated.  If you've created a compiler object <code>tlog</code>, then <code>tlog.db</code> is one version of the database, defined as a bunch of sparse matrices.  You can load these in serialized form, or write them back out.  Some of these database relations are marked as parameters, so Tensorflow will update them; however, for various reasons, Tensorflow's updates are done on local copies of these relations, not the relations themselves.  So if you want to save something you've learned, the proper incantations are:
+
+  tlog.set_all_db_params_to_learned_values(session)  # save the copies learned by tf into tlog.db
+  tlog.serialize_db(directory_name) # save the tensorlog database to a set of files in directory_name  
+
 
 ==== Typed relations ====
 
@@ -130,4 +136,6 @@ The output should look like:
 
 ==== Multi-output learning ====
 
-==== Using inference functions inside a Tensorflow expression ====
+==== Using Tensorlog  inference functions inside a Tensorflow expression ====
+
+===== Using Tensorflow expressions inside a Tensorlog inference function ====
