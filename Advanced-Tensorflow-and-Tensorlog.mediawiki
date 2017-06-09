@@ -1,5 +1,5 @@
 
-==== Saving What Was Learned ====
+== Saving What Was Learned ==
 
 TensorLog's interactions with the data are a little complicated.  If you've created a compiler object <code>tlog</code>, then <code>tlog.db</code> is one version of the database, defined as a bunch of sparse matrices.  You can load these in serialized form, or write them back out.  Some of these database relations are marked as parameters, so Tensorflow will update them; however, for various reasons, Tensorflow's updates are done on local copies of these relations, not the relations themselves.  So if you want to save something you've learned, the proper incantations are:
 
@@ -13,12 +13,12 @@ Here <code>directory_name</code> is a string which names a file (that will be op
 
 The <code>tlog.db.serializeDataTo/code> takes a keyword argument: <code>filter="fixed"</code> will save just non-trainable relations, and <code>filter="params"</code> just the trainable ones.  The default is to save everything.
 
-==== Typed relations ====
+== Typed relations ==
 
-==== Minibatches ====
+== Minibatches ==
 
-==== Multi-output learning ====
+== Multi-output learning ==
 
-==== Using Tensorlog  inference functions inside a Tensorflow expression ====
+== Using Tensorlog  inference functions inside a Tensorflow expression ==
 
-===== Using Tensorflow expressions inside a Tensorlog inference function ====
+== Using Tensorflow expressions inside a Tensorlog inference function ==
