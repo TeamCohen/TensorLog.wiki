@@ -13,6 +13,6 @@ TensorLog is descendent from [https://github.com/TeamCohen/ProPPR ProPPR] and us
 
 * Using [[TensorLog with TensorFlow: Getting Started]]
 * Using [[TensorLog with TensorFlow: More Tricks]]
-** to add: builder.schema, plugins, inputs
+** to add: proof_count,builder.schema, plugins, inputs
 
 
