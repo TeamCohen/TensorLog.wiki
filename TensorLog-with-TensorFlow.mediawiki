@@ -75,7 +75,7 @@ Some minimal code for learning is below:
   for i in range(20):
     session.run(train_step, feed_dict=train_fd)
 
-=== Using tensorlog.simple for inference ===
+=== Using tensorlog.simple for inference and proof counting ===
 
 When Tensorlog compiles the loss function, it also compiles an "inference" function, which shares structure with the loss function.   You can use this to monitor performance, use the learned classifier, etc.  Here's a more complex learner as an example, which also prints train loss and accuracy as you learn.
 
@@ -119,3 +119,15 @@ The output should look like:
  epoch 19 train loss and accuracy [14.722947, 0.99371076]
  epoch 20 train loss and accuracy [11.698922, 0.99371076]
  test acc 1.
+
+=== More complex uses of tensorlog.simple ===
+
+==== Saving What Was Learned ====
+
+==== Typed relations ====
+
+==== Minibatches ====
+
+==== Multi-output learning ====
+
+==== Using inference functions inside a Tensorflow expression ====
