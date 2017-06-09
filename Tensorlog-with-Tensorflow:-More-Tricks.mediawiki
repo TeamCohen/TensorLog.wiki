@@ -20,11 +20,19 @@ If it's necessary to save things to a stream instead, it's a little more complic
 
 The <code>tlog.db.serializeDataTo/code> takes a keyword argument: <code>filter="fixed"</code> will save just non-trainable relations, and <code>filter="params"</code> just the trainable ones.  The default is to save everything.
 
-== Typed relations ==
+== Typed relations and minibatches ==
 
-== Minibatches ==
+Tensorlog in native mode uses all sparse matrices.  Tensorflow can only handle sparse matrices in limited ways, so some of the data is stored in dense form, which uses more storage: roughly speaking, the inputs and outputs to inference functions are dense, and the matrices that make up the relations stay sparse.  (Note that it's ok to have a sparse matrix be a learnable parameter.)  Typically the inputs will be 1-one vectors that indicate a particular database entities, and the outputs will be distributions over database entities.
 
-== Multi-output learning ==
+There are two tricks to make the dense storage more practical.  The simple one is using minibatches to convert a set of examples (in sparse format) into dense format (for tensorflow) a little at a time, rather than all at once.  There's an example of this in [https://github.com/TeamCohen/TensorLog/blob/v1.3.4/datasets/wikimovies/demo.py Tensorlog/datasets/wikimovies/demo.py] but the basic idea is below:
+
+    train_data = tlog.load_big_dataset('mydata.exam')
+    for i in range(epochs):
+      for mode,(x,y) in tlog.minibatches(train_data,batch_size=128):
+        train_batch_fd = {tlog.input_placeholder_name(mode):x, tlog.target_output_placeholder_name(mode):y}
+        session.run(train_step, feed_dict=train_batch_fd)
+
+The more complex one is typing the relations used in Tensorflow.  Then the input/output vectors will be distributions over database entities ''of some particular type'', which means that they are shorter.
 
 == Using Tensorlog  inference functions inside a Tensorflow expression ==
 
