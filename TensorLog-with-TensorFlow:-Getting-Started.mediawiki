@@ -28,7 +28,7 @@ The learning task is to reweight the edges so that when you issue a query of the
 
 == Using tensorlog.simple for learning ==
 
-Most of what you need for use Tensorlog within Tensorflow is encapsulated in the <code>simple</code> subpackage.  So start out by importing
+Most of what you need for using Tensorlog within Tensorflow is encapsulated in the <code>simple</code> subpackage.  So start out by importing
 
   import tensorflow as tf
   from tensorlog import simple
@@ -58,7 +58,7 @@ Now, to get the loss function associated with this learning process, we do the f
   mode = "path/io"
   unregularized_loss = tlog.loss(mode)
 
-The <code>unregularized_loss</code> variable now points to into the Tensorflow computation graph.  If you wanted to, you could have specified the inputs by saying <code>unregularized_loss = tlog.loss(mode, inputs=[x]) where <code>x</code> is some other Tensorlog computation. If you don't specify this, the input will be a new <code>Placeholder</code> whose string name can be found with with <code>tlog.input_placeholder_name(mode)</code>.
+The <code>unregularized_loss</code> variable now points to into the Tensorflow computation graph.  If you wanted to, you could have specified the inputs by saying <code>unregularized_loss = tlog.loss(mode, inputs=[x])</code> where <code>x</code> is some other Tensorlog computation. If you don't specify this, the input will be a new <code>Placeholder</code> whose string name can be found with with <code>tlog.input_placeholder_name(mode)</code>.
 
 To explain the argument <code>mode</code>, notice that in general there could be many types of predicates defined in your program, and many types of queries.  This loss function is specific for queries of the form "path(cell,Y)" where the first argument is an input and the second is an output (hence the "/io").  
 
