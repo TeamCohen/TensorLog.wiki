@@ -2,13 +2,13 @@ The comments below assume you've created a compiler object <code>tlog</code>.
 
 == Faster loading ==
 
-It's much faster to load a database in serialized form.  To serialize the database after you've loaded it, use <code>tlog.serialize_db(directory_name. Here <code>directory_name</code> is a string which names a file (and files in it will be opened with Python's <code>open</code> routine.)  The convention is that serialized database directories end in <code>.db</code>.
+It's much faster to load a database in serialized form.  To serialize the database after you've loaded it, use <code>tlog.serialize_db(directory_name)</code>. Here <code>directory_name</code> is a string which names a file (and files in it will be opened with Python's <code>open</code> routine.)  The convention is that serialized database directories end in <code>.db</code>.
 
 When you create a compiler, you can specify something like <code>db="foo.db|foo.cfacts"</code>, and Tensorlog will use the serialized version <code>foo.db</code> if it exists, and otherwise parse the data in <code>foo.cfacts</code> and cache it into <code>foo.db</code> for later.
 
 == Saving What Was Learned ==
 
-TensorLog's interactions with the data are a little complicated, because <code>tlog.db</code> is just one version of the database, defined as a bunch of sparse matrices.  You can load these in serialized form, or write them back out.  Some of these database relations are marked as parameters, so Tensorflow will update them; however, for various reasons, Tensorflow's updates are done on local copies of these relations, not the relations themselves.  So if you want to save something you've learned as a serialized database, the proper incantations are:
+TensorLog's interactions with the data are a little complicated, because <code>tlog.db</code> is just one version of the database, defined as a bunch of sparse matrices.  You can load these in serialized form, or write them back out.  Some of the database relations are marked as parameters, so Tensorflow will update them during training; however, for various reasons, Tensorflow's updates are done on local copies of these relations, not the relations themselves.  So if you want to save something you've learned as a serialized database, the proper incantations are:
 
   tlog.set_all_db_params_to_learned_values(session)
   tlog.serialize_db(directory_name)
@@ -16,15 +16,15 @@ TensorLog's interactions with the data are a little complicated, because <code>t
 If it's necessary to save things to a stream instead, it's a little more complicated. Instead of a directory, you need to set up two streams, one to hold schema information, and one to hold the actual data.  (The schema stream <code>schema_fp</code> will be accessed by the method <code>schema_fp.write(line_of_text)</code> and the data stream will be passed along to <code>scipy.io.savemat</code>.) You can open the streams and incant
 
   tlog.db.serializeDataTo(data_stream)
-  tlog.db.schema.serializeTo(schema_stream)
+  tlog.db.schema.serializeTo(schema_fp)
 
-The <code>tlog.db.serializeDataTo/code> takes a keyword argument: <code>filter="fixed"</code> will save just non-trainable relations, and <code>filter="params"</code> just the trainable ones.  The default is to save everything.
+The <code>tlog.db.serializeDataTo</code> takes a keyword argument: <code>filter="fixed"</code> will save just non-trainable relations, and <code>filter="params"</code> just the trainable ones.  The default is to save everything.
 
 == Typed relations and minibatches ==
 
 Tensorlog in native mode uses all sparse matrices.  Tensorflow can only handle sparse matrices in limited ways, so some of the data is stored in dense form, which uses more storage: roughly speaking, the inputs and outputs to inference functions are dense, and the matrices that make up the relations stay sparse.  (Note that it's ok to have a sparse matrix be a learnable parameter.)  Typically the inputs will be 1-one vectors that indicate a particular database entities, and the outputs will be distributions over database entities.
 
-There are two tricks to make the dense storage more practical.  The simple one is using minibatches to convert a set of examples (in sparse format) into dense format (for tensorflow) a little at a time, rather than all at once.  There's an example of this in [https://github.com/TeamCohen/TensorLog/blob/v1.3.4/datasets/wikimovies/demo.py Tensorlog/datasets/wikimovies/demo.py] but the basic idea is below:
+There are two tricks to make the dense storage more practical.  The first trick is using minibatches to convert a set of examples (in sparse format) into dense format (for Tensorflow) a little at a time, rather than all at once.  There's an example of this in [https://github.com/TeamCohen/TensorLog/blob/v1.3.4/datasets/wikimovies/demo.py Tensorlog/datasets/wikimovies/demo.py] but the basic idea is below:
 
     train_data = tlog.load_big_dataset('mydata.exam')
     for i in range(epochs):
@@ -32,7 +32,7 @@ There are two tricks to make the dense storage more practical.  The simple one i
         train_batch_fd = {tlog.input_placeholder_name(mode):x, tlog.target_output_placeholder_name(mode):y}
         session.run(train_step, feed_dict=train_batch_fd)
 
-The more complex one is typing the relations used in Tensorflow.  Then the input/output vectors will be distributions over database entities ''of some particular type'', which means that they are shorter.  To type relations, you need to insert type declarations in the <code>.cfacts</code> which defines it. If you type anything, you need to type everything.  This includes the predicate that is associated with your training and test examples (<code>path</code> in the example from the last section), but not intermediate predicates that your rules might define.
+The second trick is to set up your program and database to use types, as described in the [https://github.com/TeamCohen/TensorLog/wiki/Database database] docs.  Then the input/output vectors will be distributions over database entities ''of some particular type'', which means that they are shorter.  To type relations, you need to insert type declarations in the <code>.cfacts</code> which defines it. If you type anything, you need to type everything.  This includes the predicate that is associated with your training and test examples (<code>path</code> in the example from the last section), but not intermediate predicates that your rules might define.
 
 == Using Tensorlog  inference functions inside a Tensorflow expression ==
 
