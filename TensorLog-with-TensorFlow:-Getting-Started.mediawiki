@@ -120,3 +120,6 @@ The output should look like:
  epoch 20 train loss and accuracy [11.698922, 0.99371076]
  test acc 1.
 
+== Further reading ==
+
+[[Tensorlog with Tensorflow: More Tricks]]
