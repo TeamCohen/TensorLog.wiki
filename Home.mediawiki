@@ -4,7 +4,7 @@
 TensorLog is descended from [https://github.com/TeamCohen/ProPPR ProPPR] and uses many of the same ideas.
 
 
-* A [http://arxiv.org/abs/1605.06523 paper on TensorLog].
+* A [https://arxiv.org/abs/1707.05390 paper on TensorLog].
 * About the TensorLog [[Database]]
 * About the TensorLog [[Program]]
 * About TensorLog [[Dataset]]
