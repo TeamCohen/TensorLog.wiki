@@ -124,7 +124,7 @@ The output should look like:
 
 A similar walk-through for another problem can be found here:
 
-[https://github.com/TeamCohen/TensorLog/blob/v1.3.4/datasets/grid/demo.py Tensorlog/datasets/wikimovies/demo.py]
+[https://github.com/TeamCohen/TensorLog/blob/v1.3.4/datasets/wikimovies/demo.py Tensorlog/datasets/wikimovies/demo.py]
 
 == Further reading ==
 
