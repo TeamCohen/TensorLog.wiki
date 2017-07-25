@@ -120,6 +120,12 @@ The output should look like:
  epoch 20 train loss and accuracy [11.698922, 0.99371076]
  test acc 1.
 
+== Another example task ==
+
+A similar walk-through for another problem can be found here:
+
+[https://github.com/TeamCohen/TensorLog/blob/v1.3.4/datasets/grid/demo.py Tensorlog/datasets/wikimovies/demo.py]
+
 == Further reading ==
 
 [[Tensorlog with Tensorflow: More Tricks]]
