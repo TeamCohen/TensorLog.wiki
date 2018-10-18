@@ -10,7 +10,7 @@ In version 1.2.3, you can add some additional arguments like this:
 
 This does a train and test cycle and saves the result to a new database, <code>expt-model.db</code>.  The new database includes the trained parameters (as well as all the fixed ones!) so you can try it out with commands like:
 
- python -i -m tensorlog --prog test/textcat.ppr --proppr --db expt-model.db
+ python -i -m tensorlog --prog test-data/textcat.ppr --proppr --db expt-model.db
  ti.debug("predict/io","dh")
 
 More generally, you'll want to configure the parameters for an experiment and run it from Python.  Here's one example,
