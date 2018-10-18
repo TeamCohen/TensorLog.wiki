@@ -6,7 +6,7 @@ You can run a very simple experiment from the command line, eg
 
 In version 1.2.3, you can add some additional arguments like this:
 
- python -m expt --prog test-data/textcat.ppr --proppr --db test-data/textcattoy.cfacts --trainData test-data/toytrain.exam --testData test-data/toytest.exam +++ --savedModel xxx --learner yyyy --learnedOpts '{zzz:...}'
+ python -m expt --prog test-data/textcat.ppr --proppr --db test-data/textcattoy.cfacts --trainData test-data/toytrain.exam --testData test-data/toytest.exam +++ --savedModel xxx --learner yyyy --learnerOpts '{zzz:...}'
 
 This does a train and test cycle and saves the result to a new database, <code>expt-model.db</code>.  The new database includes the trained parameters (as well as all the fixed ones!) so you can try it out with commands like:
 
